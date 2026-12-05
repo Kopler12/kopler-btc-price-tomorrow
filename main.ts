@@ -15,6 +15,18 @@ const ENTRY =
   "flushed leveraged longs, and weekend short-covering lifts price back through " +
   "$45,000 toward $47,000.";
 
+// Self-check: the entry must keep its exact call — one $47,250 price tag,
+// the 7 Dec 2026 date, and a length inside the 1–280 character window.
+// Refuse to write anything if any of those ever drift.
+if (
+  !ENTRY.includes("$47,250") ||
+  !ENTRY.includes("7 Dec 2026") ||
+  ENTRY.length < 1 ||
+  ENTRY.length > 280
+) {
+  throw new Error(`entry failed self-check (${ENTRY.length} chars)`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
 console.log(`Wrote /output/entry.txt (${ENTRY.length} chars)`);
